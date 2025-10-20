@@ -1,0 +1,95 @@
+﻿<Window x:Class="ExcelReaderWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Excel to C# Class &amp; JSON Generator" Height="800" Width="950">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 상단 버튼 영역 -->
+        <WrapPanel Grid.Row="0" Margin="10,20,10,10" HorizontalAlignment="Center">
+            <Button x:Name="BtnSelectFile" Content="Excel 파일 선택" 
+                    Click="BtnSelectFile_Click"
+                    Background="#4CAF50" Foreground="White"
+                    Padding="20,10" Margin="5" FontSize="12" FontWeight="Bold"/>
+
+            <Button x:Name="BtnSelectFolder" Content="📁 폴더 전체 변환" 
+                    Click="BtnSelectFolder_Click"
+                    Background="#E91E63" Foreground="White"
+                    Padding="20,10" Margin="5" FontSize="12" FontWeight="Bold"/>
+
+            <Button x:Name="BtnSelectOutputDir" Content="저장 폴더 선택" 
+                    Click="BtnSelectOutputDir_Click"
+                    Background="#FF9800" Foreground="White"
+                    Padding="20,10" Margin="5" FontSize="12" FontWeight="Bold"/>
+
+            <Button x:Name="BtnGenerateCurrent" Content="현재 시트 변환" 
+                    Click="BtnGenerateCurrent_Click"
+                    Background="#2196F3" Foreground="White"
+                    Padding="20,10" Margin="5" FontSize="12" FontWeight="Bold"
+                    IsEnabled="False"/>
+
+            <Button x:Name="BtnGenerateAll" Content="모든 시트 변환" 
+                    Click="BtnGenerateAll_Click"
+                    Background="#9C27B0" Foreground="White"
+                    Padding="20,10" Margin="5" FontSize="12" FontWeight="Bold"
+                    IsEnabled="False"/>
+        </WrapPanel>
+
+        <!-- 파일 경로 표시 -->
+        <Label x:Name="LabelPath" Grid.Row="1" 
+               Content="선택된 파일: 없음" 
+               HorizontalAlignment="Center" 
+               FontSize="10" Margin="0,5"/>
+
+        <!-- 저장 폴더 표시 -->
+        <Label x:Name="LabelOutputDir" Grid.Row="2" 
+               Content="저장 폴더: 미지정 (현재 폴더에 저장됨)" 
+               HorizontalAlignment="Center" 
+               FontSize="10" Foreground="Gray" Margin="0,5"/>
+
+        <!-- 시트 선택 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="0,10">
+            <Label Content="시트 선택:" FontSize="10" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ComboSheet" Width="300" FontSize="10" 
+                      Margin="5,0,0,0"
+                      SelectionChanged="ComboSheet_SelectionChanged"/>
+        </StackPanel>
+
+        <!-- 클래스명 표시 -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="0,10">
+            <Label Content="클래스명:" FontSize="10" VerticalAlignment="Center"/>
+            <Label x:Name="LabelClassName" Content="(시트 이름)" 
+                   FontSize="10" FontWeight="Bold" 
+                   Foreground="Blue" VerticalAlignment="Center" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <!-- 안내 메시지 -->
+        <Label Grid.Row="5" 
+               Content="💡 팁: 컬럼명이 ~로 시작하면 해당 컬럼은 무시됩니다 | 📁 폴더 전체 변환으로 모든 엑셀 파일을 한번에 처리" 
+               HorizontalAlignment="Center" 
+               FontSize="9" Foreground="Gray" Margin="0,5"/>
+
+        <!-- 결과 표시 영역 -->
+        <Border Grid.Row="6" BorderBrush="Gray" BorderThickness="1" Margin="10">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto">
+                <TextBox x:Name="TextResult" 
+                         FontFamily="Consolas" FontSize="10"
+                         IsReadOnly="True" 
+                         TextWrapping="NoWrap"
+                         Background="White"
+                         BorderThickness="0"/>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
